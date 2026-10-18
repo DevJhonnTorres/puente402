@@ -43,3 +43,6 @@ next-env.d.ts
 !.env.example
 receipts/
 review-receipts/
+
+.vercel
+.env*
