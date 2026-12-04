@@ -1,4 +1,6 @@
-import Link from "next/link";
+import { ArrowRightIcon, CheckIcon, LinkExternalIcon, LightBulbIcon, PlusIcon, TerminalIcon } from "@primer/octicons-react";
+import { Reveal } from "@/components/Reveal";
+import { Badge, ButtonLink, Eyebrow, SectionHeading, buttonClass } from "@/components/ui";
 
 const TX_DEMO = "0xb2a4dcfb7097cbe0800c44549814d92803e737f5c341ade2eb19869807b1067b";
 
@@ -80,9 +82,12 @@ const faqs = [
   },
 ];
 
+const container = "mx-auto max-w-[1200px] px-5 md:px-12";
+const section = "border-b border-line py-14 md:py-20 scroll-mt-[84px]";
+
 function Code({ children }: { children: string }) {
   return (
-    <pre className="overflow-x-auto rounded-xl border border-line bg-black/60 p-4 font-mono text-[13px] leading-6 text-emerald-200">
+    <pre className="overflow-x-auto border border-line bg-surface p-4 font-mono text-[13px] leading-6 text-ink">
       {children}
     </pre>
   );
@@ -92,146 +97,168 @@ export default function Home() {
   return (
     <main className="flex-1">
       {/* HERO */}
-      <section className="relative overflow-hidden">
-        <div className="grid-bg pointer-events-none absolute inset-0" />
-        <div className="relative mx-auto grid max-w-6xl gap-12 px-6 pb-24 pt-20 lg:grid-cols-2 lg:items-center">
+      <section className="relative overflow-hidden border-b border-line">
+        <div className="bg-grid pointer-events-none absolute inset-0" aria-hidden="true" />
+        <div className={`relative grid gap-12 pb-14 pt-16 md:pb-20 md:pt-24 lg:grid-cols-[1.15fr_1fr] lg:items-center ${container}`}>
           <div className="flex flex-col gap-6">
-            <span className="w-fit rounded-full border border-brand/30 bg-brand/10 px-3 py-1 text-sm text-brand">
-              Testnet en vivo · Base Sepolia
-            </span>
-            <h1 className="text-4xl font-semibold leading-tight tracking-tight sm:text-5xl">
-              Tu API cobra sola a los <span className="text-brand">agentes de IA</span>.
+            <Badge live>Testnet en vivo · Base Sepolia</Badge>
+            <h1 className="font-display text-[clamp(36px,4.8vw,68px)] font-medium leading-[0.98] tracking-[-0.045em] text-ink">
+              Tu API cobra sola a los <em>agentes de IA.</em>
               <br />
-              En dólares digitales. <span className="text-accent">Desde LATAM.</span>
+              <span className="mt-3 block text-[0.5em] leading-[1.15] tracking-[-0.03em] text-muted">En dólares digitales. Desde LATAM.</span>
             </h1>
-            <p className="max-w-xl text-lg leading-8 text-muted">
+            <p className="max-w-xl text-[18px] leading-[1.7] text-muted">
               Puente402 convierte cualquier API en un servicio de pago por uso para agentes de IA. Sin cuentas, sin
               tarjetas, sin contratos: el agente paga centavos en USDC y recibe tu respuesta en segundos.
             </p>
             <div className="flex flex-wrap gap-3">
-              <Link href="/dashboard" className="rounded-full bg-brand px-6 py-3 font-medium text-black hover:bg-brand-strong">
+              <ButtonLink href="/dashboard" size="lg">
                 Empezar ahora — es gratis
-              </Link>
-              <a href="#paso-a-paso" className="rounded-full border border-line px-6 py-3 font-medium hover:bg-surface">
+              </ButtonLink>
+              <a href="#paso-a-paso" className={buttonClass("secondary", "lg")}>
                 Ver el paso a paso
               </a>
             </div>
           </div>
 
           {/* Terminal */}
-          <div className="rounded-2xl border border-line bg-surface shadow-2xl shadow-emerald-500/5">
+          <div className="border border-line bg-white">
             <div className="flex items-center gap-2 border-b border-line px-4 py-3">
-              <span className="h-3 w-3 rounded-full bg-red-400/70" />
-              <span className="h-3 w-3 rounded-full bg-yellow-400/70" />
-              <span className="h-3 w-3 rounded-full bg-green-400/70" />
-              <span className="ml-2 font-mono text-xs text-muted">agente-paga.mts</span>
+              <TerminalIcon size={14} className="text-label" />
+              <span className="font-mono text-[12px] uppercase tracking-[0.2em] text-label">agente-paga.mts</span>
             </div>
-            <pre className="overflow-x-auto p-5 font-mono text-[13px] leading-7">
-              <span className="text-muted">$ npm run agente</span>
-              {"\n"}Sin pago <span className="text-muted">→</span> <span className="text-accent">HTTP 402</span>{" "}
-              <span className="text-muted">Payment Required</span>
+            <pre className="overflow-x-auto bg-surface p-5 font-mono text-[13px] leading-7 text-ink">
+              <span className="text-label">$ npm run agente</span>
+              {"\n"}Sin pago <span className="text-label">→</span> <span className="font-semibold">HTTP 402</span>{" "}
+              <span className="text-label">Payment Required</span>
               {"\n"}Firmando 0.01 USDC…
-              {"\n"}Con pago <span className="text-muted">→</span> <span className="text-brand">HTTP 200</span>
+              {"\n"}Con pago <span className="text-label">→</span> <span className="font-semibold text-ok">HTTP 200</span>
               {"\n"}
-              <span className="text-muted">{"{"}</span> par: <span className="text-emerald-200">&quot;USD/COP&quot;</span>, valor:{" "}
-              <span className="text-emerald-200">3174.67</span> <span className="text-muted">{"}"}</span>
+              <span className="text-label">{"{"}</span> par: <span className="text-blue">&quot;USD/COP&quot;</span>, valor:{" "}
+              <span className="text-blue">3174.67</span> <span className="text-label">{"}"}</span>
               {"\n"}
-              <span className="text-brand">✓</span> Pago liquidado en Base Sepolia
+              <CheckIcon size={14} className="inline text-ok" /> Pago liquidado en Base Sepolia
             </pre>
           </div>
         </div>
       </section>
 
       {/* PROBLEMA */}
-      <section className="border-y border-line bg-surface/50">
-        <div className="mx-auto grid max-w-6xl gap-8 px-6 py-16 md:grid-cols-3">
+      <section className="border-b border-line bg-surface">
+        <div className={`grid gap-0 py-0 md:grid-cols-3 ${container}`}>
           {[
             ["Los agentes no tienen tarjeta", "Un agente de IA no puede llenar un formulario de pago, crear una cuenta ni guardar una API key por cada servicio."],
             ["Cobrar desde LATAM es caro", "Recibir pagos del exterior cuesta entre 5% y 7% en comisiones, y los micropagos de centavos son imposibles."],
             ["x402 lo resuelve", "Un estándar abierto sobre HTTP: la API pide pago, el agente paga en USDC y listo. Puente402 lo hace fácil para ti."],
           ].map(([t, d], i) => (
-            <div key={t} className="flex flex-col gap-2">
-              <span className={`font-mono text-sm ${i === 2 ? "text-brand" : "text-accent"}`}>0{i + 1}</span>
-              <h3 className="text-lg font-semibold">{t}</h3>
+            <Reveal key={t} delay={i * 80} className="flex flex-col gap-3 border-b border-line py-10 last:border-b-0 md:border-b-0 md:border-r md:px-8 md:first:pl-0 md:last:border-r-0 md:last:pr-0">
+              <span className="font-mono text-[12px] tracking-[0.1em] text-ink">0{i + 1}</span>
+              <h3 className="font-display text-[22px] font-medium tracking-[-0.02em] text-ink">{t}</h3>
               <p className="leading-7 text-muted">{d}</p>
-            </div>
+            </Reveal>
           ))}
         </div>
       </section>
 
       {/* CÓMO FUNCIONA */}
-      <section id="como-funciona" className="mx-auto max-w-6xl scroll-mt-20 px-6 py-24">
-        <h2 className="text-3xl font-semibold tracking-tight">Cómo funciona un pago</h2>
-        <p className="mt-3 max-w-2xl text-muted">
-          Todo ocurre en una sola petición HTTP, en unos 2 segundos. Así viaja el dinero:
-        </p>
-        <ol className="mt-12 grid gap-4 md:grid-cols-4">
-          {flujo.map((f) => (
-            <li key={f.n} className="relative flex flex-col gap-3 rounded-2xl border border-line bg-surface p-6">
-              <span className="grid h-9 w-9 place-items-center rounded-full bg-brand/15 font-mono text-brand">{f.n}</span>
-              <h3 className="font-semibold">{f.titulo}</h3>
-              <p className="text-sm leading-6 text-muted">{f.texto}</p>
-              <code className="mt-auto w-fit rounded-md bg-black/50 px-2 py-1 font-mono text-xs text-emerald-200">{f.tag}</code>
-            </li>
-          ))}
-        </ol>
+      <section id="como-funciona" className={section}>
+        <div className={container}>
+          <Reveal>
+            <SectionHeading
+              number="01"
+              eyebrow="Cómo funciona"
+              title="Cómo funciona un"
+              titleItalic="pago."
+              subtitle="Todo ocurre en una sola petición HTTP, en unos 2 segundos. Así viaja el dinero:"
+            />
+          </Reveal>
+          <ol className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+            {flujo.map((f, i) => (
+              <li key={f.n}>
+                <Reveal delay={i * 80} className="h-full">
+                  <div className="card-lift relative flex h-full flex-col gap-3 border border-line bg-white p-6 md:p-7">
+                    <span className="font-mono text-[12px] tracking-[0.1em] text-ink">0{f.n}</span>
+                    <h3 className="font-display text-[20px] font-medium tracking-[-0.02em]">{f.titulo}</h3>
+                    <p className="text-[15px] leading-6 text-muted">{f.texto}</p>
+                    <code className="mt-auto w-fit border border-line bg-surface px-2 py-1 font-mono text-[12px] text-ink">{f.tag}</code>
+                  </div>
+                </Reveal>
+              </li>
+            ))}
+          </ol>
+        </div>
       </section>
 
       {/* PASO A PASO */}
-      <section id="paso-a-paso" className="scroll-mt-20 border-t border-line bg-surface/40">
-        <div className="mx-auto max-w-6xl px-6 py-24">
-          <h2 className="text-3xl font-semibold tracking-tight">Paso a paso: cobra tu primera llamada</h2>
-          <p className="mt-3 max-w-2xl text-muted">
-            En unos 5 minutos pasas de tener una API normal a tener un servicio que los agentes pagan solos.
-          </p>
-          <div className="mt-14 flex flex-col gap-14">
+      <section id="paso-a-paso" className={`${section} bg-surface`}>
+        <div className={container}>
+          <Reveal>
+            <SectionHeading
+              number="02"
+              eyebrow="Paso a paso"
+              title="Paso a paso: cobra tu primera"
+              titleItalic="llamada."
+              subtitle="En unos 5 minutos pasas de tener una API normal a tener un servicio que los agentes pagan solos."
+            />
+          </Reveal>
+          <div className="flex flex-col">
             {pasos.map((p, i) => (
-              <div key={p.titulo} className="grid gap-6 md:grid-cols-[auto_1fr_1fr] md:gap-10">
-                <span className="grid h-12 w-12 place-items-center rounded-2xl bg-brand text-lg font-semibold text-black">
-                  {i + 1}
-                </span>
-                <div className="flex flex-col gap-3">
-                  <h3 className="text-xl font-semibold">{p.titulo}</h3>
-                  <p className="leading-7 text-muted">{p.texto}</p>
-                  <p className="rounded-lg border-l-2 border-accent bg-accent/5 px-3 py-2 text-sm text-accent/90">{p.tip}</p>
+              <Reveal key={p.titulo}>
+                <div className="grid gap-6 border-t border-line py-10 md:grid-cols-[80px_1fr_1fr] md:gap-10">
+                  <span className="font-display text-[44px] font-medium leading-none tracking-[-0.04em] text-ink">
+                    0{i + 1}
+                  </span>
+                  <div className="flex flex-col gap-3">
+                    <h3 className="font-display text-[24px] font-medium tracking-[-0.03em]">{p.titulo}</h3>
+                    <p className="leading-7 text-muted">{p.texto}</p>
+                    <p className="flex gap-2 border-l-2 border-ink bg-white px-3 py-2 text-sm text-muted">
+                      <LightBulbIcon size={16} className="mt-0.5 shrink-0 text-ink" />
+                      <span>{p.tip}</span>
+                    </p>
+                  </div>
+                  <Code>{p.code}</Code>
                 </div>
-                <Code>{p.code}</Code>
-              </div>
+              </Reveal>
             ))}
           </div>
-          <div className="mt-16 flex justify-center">
-            <Link href="/dashboard" className="rounded-full bg-brand px-8 py-3 font-medium text-black hover:bg-brand-strong">
-              Hacerlo ahora en el dashboard →
-            </Link>
+          <div className="mt-6 flex justify-center border-t border-line pt-12">
+            <ButtonLink href="/dashboard" size="lg">
+              Hacerlo ahora en el dashboard <ArrowRightIcon size={16} />
+            </ButtonLink>
           </div>
         </div>
       </section>
 
       {/* DEMO */}
-      <section id="demo" className="mx-auto max-w-6xl scroll-mt-20 px-6 py-24">
-        <div className="grid gap-10 rounded-3xl border border-brand/25 bg-gradient-to-br from-brand/10 to-transparent p-8 md:grid-cols-2 md:p-12">
-          <div className="flex flex-col gap-4">
-            <h2 className="text-3xl font-semibold tracking-tight">Pruébalo: ya hay un servicio en vivo</h2>
-            <p className="leading-7 text-muted">
-              <code className="font-mono text-foreground">/api/trm</code> devuelve la TRM oficial USD/COP de Colombia a{" "}
-              <strong className="text-foreground">$0.01 por consulta</strong>. Ábrelo en el navegador y verás el cobro
-              402; con un agente con USDC de prueba, verás los datos.
-            </p>
-            <div className="flex flex-wrap gap-3">
-              <a href="/api/trm" className="rounded-full border border-line bg-background px-5 py-2 text-sm hover:bg-surface">
-                Ver la respuesta 402 →
-              </a>
-              <a
-                href={`https://sepolia.basescan.org/tx/${TX_DEMO}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="rounded-full border border-line bg-background px-5 py-2 text-sm hover:bg-surface"
-              >
-                Ver un pago real en BaseScan ↗
-              </a>
-            </div>
-          </div>
-          <Code>{`curl -i https://puente402.vercel.app/api/trm
+      <section id="demo" className={section}>
+        <div className={container}>
+          <Reveal>
+            <div className="grid gap-10 border border-ink bg-white p-6 md:grid-cols-2 md:p-12">
+              <div className="flex flex-col gap-4">
+                <Eyebrow number="03">Demo en vivo</Eyebrow>
+                <h2 className="font-display text-[clamp(30px,4vw,48px)] font-medium leading-[1.04] tracking-[-0.04em]">
+                  Pruébalo: ya hay un servicio <em>en vivo.</em>
+                </h2>
+                <p className="leading-7 text-muted">
+                  <code className="font-mono text-ink">/api/trm</code> devuelve la TRM oficial USD/COP de Colombia a{" "}
+                  <strong className="text-ink">$0.01 por consulta</strong>. Ábrelo en el navegador y verás el cobro
+                  402; con un agente con USDC de prueba, verás los datos.
+                </p>
+                <div className="flex flex-wrap gap-3">
+                  <a href="/api/trm" className={buttonClass("primary")}>
+                    Ver la respuesta 402 <ArrowRightIcon size={16} />
+                  </a>
+                  <a
+                    href={`https://sepolia.basescan.org/tx/${TX_DEMO}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={buttonClass("box")}
+                  >
+                    Ver un pago real en BaseScan <LinkExternalIcon size={14} />
+                  </a>
+                </div>
+              </div>
+              <Code>{`curl -i https://puente402.vercel.app/api/trm
 
 HTTP/1.1 402 Payment Required
 payment-required: eyJ4NDAyVmVyc2lvbiI6Mi…
@@ -239,36 +266,43 @@ payment-required: eyJ4NDAyVmVyc2lvbiI6Mi…
 → precio: 10000 (0.01 USDC)
 → red:    eip155:84532 (Base Sepolia)
 → pagar a: 0x5BAE…daDE7`}</Code>
+            </div>
+          </Reveal>
         </div>
       </section>
 
       {/* FAQ */}
-      <section id="faq" className="scroll-mt-20 border-t border-line">
-        <div className="mx-auto max-w-3xl px-6 py-24">
-          <h2 className="text-3xl font-semibold tracking-tight">Preguntas frecuentes</h2>
-          <div className="mt-10 divide-y divide-line rounded-2xl border border-line bg-surface">
-            {faqs.map((f) => (
-              <details key={f.q} className="group p-6">
-                <summary className="flex cursor-pointer list-none items-center justify-between font-medium">
-                  {f.q}
-                  <span className="text-muted transition group-open:rotate-45">+</span>
-                </summary>
-                <p className="mt-3 leading-7 text-muted">{f.a}</p>
-              </details>
-            ))}
-          </div>
+      <section id="faq" className={`${section} bg-surface`}>
+        <div className={container}>
+          <Reveal>
+            <SectionHeading number="04" eyebrow="FAQ" title="Preguntas" titleItalic="frecuentes." />
+          </Reveal>
+          <Reveal>
+            <div className="max-w-3xl divide-y divide-line border border-line bg-white">
+              {faqs.map((f) => (
+                <details key={f.q} className="group p-6">
+                  <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-display text-[18px] font-medium tracking-[-0.02em]">
+                    {f.q}
+                    <PlusIcon size={16} className="shrink-0 text-muted transition group-open:rotate-45" />
+                  </summary>
+                  <p className="mt-3 leading-7 text-muted">{f.a}</p>
+                </details>
+              ))}
+            </div>
+          </Reveal>
         </div>
       </section>
 
       {/* CTA */}
-      <section className="mx-auto max-w-6xl px-6 pb-24">
-        <div className="flex flex-col items-center gap-6 rounded-3xl border border-line bg-surface px-6 py-16 text-center">
-          <h2 className="max-w-2xl text-3xl font-semibold tracking-tight">
-            La economía de los agentes ya empezó. Que LATAM cobre desde el día uno.
+      <section className="relative overflow-hidden bg-ink py-14 text-white md:py-20">
+        <div className="bg-grid-inverse pointer-events-none absolute inset-0" aria-hidden="true" />
+        <div className={`relative flex flex-col items-start gap-8 ${container}`}>
+          <h2 className="max-w-3xl font-display text-[clamp(32px,5vw,64px)] font-medium leading-[1.02] tracking-[-0.04em]">
+            La economía de los agentes ya empezó. Que LATAM cobre <em>desde el día uno.</em>
           </h2>
-          <Link href="/dashboard" className="rounded-full bg-brand px-8 py-3 font-medium text-black hover:bg-brand-strong">
+          <ButtonLink href="/dashboard" variant="inverse" size="lg">
             Registrar mi primera API
-          </Link>
+          </ButtonLink>
         </div>
       </section>
     </main>
