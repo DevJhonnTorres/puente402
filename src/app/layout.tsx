@@ -1,10 +1,22 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import { Geist, Geist_Mono } from "next/font/google";
+import localFont from "next/font/local";
+import { Space_Grotesk, Inter } from "next/font/google";
 import "./globals.css";
+import { Navbar } from "@/components/Navbar";
+import { Footer } from "@/components/Footer";
 
-const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
-const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"] });
+const spaceGrotesk = Space_Grotesk({
+  subsets: ["latin"],
+  weight: ["300", "400", "500", "600", "700"],
+  variable: "--font-space-grotesk",
+  display: "swap",
+});
+const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
+const geistMono = localFont({
+  src: "./fonts/GeistMonoVF.woff",
+  variable: "--font-geist-mono",
+  weight: "100 900",
+});
 
 export const metadata: Metadata = {
   title: "Puente402 — Cobra a agentes de IA en USDC",
@@ -14,34 +26,11 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="es" className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}>
+    <html lang="es" className={`${spaceGrotesk.variable} ${inter.variable} ${geistMono.variable} h-full antialiased`}>
       <body className="flex min-h-full flex-col font-sans">
-        <header className="sticky top-0 z-50 border-b border-line/80 bg-background/80 backdrop-blur">
-          <nav className="mx-auto flex h-16 max-w-6xl items-center justify-between px-6">
-            <Link href="/" className="flex items-center gap-2 font-semibold tracking-tight">
-              <span className="grid h-7 w-7 place-items-center rounded-md bg-brand font-mono text-xs text-black">
-                402
-              </span>
-              Puente402
-            </Link>
-            <div className="hidden items-center gap-8 text-sm text-muted md:flex">
-              <Link href="/#como-funciona" className="hover:text-foreground">Cómo funciona</Link>
-              <Link href="/#paso-a-paso" className="hover:text-foreground">Paso a paso</Link>
-              <Link href="/#demo" className="hover:text-foreground">Demo en vivo</Link>
-              <Link href="/#faq" className="hover:text-foreground">Preguntas</Link>
-            </div>
-            <Link
-              href="/dashboard"
-              className="rounded-full bg-brand px-4 py-2 text-sm font-medium text-black transition hover:bg-brand-strong"
-            >
-              Abrir dashboard
-            </Link>
-          </nav>
-        </header>
+        <Navbar />
         {children}
-        <footer className="border-t border-line py-10 text-center text-sm text-muted">
-          Puente402 · Hecho desde LATAM · Hoy funciona en testnet (Base Sepolia), sin dinero real.
-        </footer>
+        <Footer />
       </body>
     </html>
   );
